@@ -32,7 +32,7 @@ export default async function AdminPage() {
             </div>
           </div>
           <a
-            href="/"
+            href=""
             className="flex items-center gap-2 px-4 py-2 text-sm text-amber-400 border border-amber-700/50 rounded-lg hover:bg-amber-900/20 transition-colors"
           >
             <Scroll className="w-4 h-4" />

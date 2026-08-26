@@ -39,7 +39,7 @@ export default function Home() {
           </div>
 
           <h1 className="text-5xl md:text-6xl font-black text-amber-300 tracking-widest uppercase mb-3 drop-shadow-[0_2px_12px_rgba(251,191,36,0.5)]">
-            Гильдия Героев
+            Стражи Вердикта
           </h1>
           <div className="h-px w-64 bg-gradient-to-r from-transparent via-amber-400 to-transparent mx-auto mb-4" />
           <p className="text-amber-100/80 text-lg tracking-wide max-w-xl mx-auto">
