@@ -6,3 +6,12 @@
 {"timestamp":"00:03:50.434","source":"Server","level":"ERROR","message":"⨯ Error: DATABASE_URL is required"}
 {"timestamp":"00:09:36.752","source":"Server","level":"LOG","message":"✓ Compiled in 50ms"}
 {"timestamp":"00:09:48.671","source":"Browser","level":"INFO","message":"%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"}
+{"timestamp":"00:30:46.574","source":"Server","level":"LOG","message":"  Reload env: .env"}
+{"timestamp":"00:32:09.954","source":"Server","level":"LOG","message":"  Reload env: .env"}
+{"timestamp":"00:34:28.038","source":"Server","level":"LOG","message":"  Reload env: .env"}
+{"timestamp":"00:45:14.709","source":"Server","level":"LOG","message":"  Reload env: .env"}
+{"timestamp":"00:49:45.818","source":"Server","level":"LOG","message":"  Reload env: .env"}
+{"timestamp":"00:49:46.112","source":"Server","level":"LOG","message":"✓ Compiled in 131ms"}
+{"timestamp":"00:51:17.993","source":"Server","level":"ERROR","message":"POST /api/applications error: Error: Failed query: insert into \"applications\" (\"id\", \"first_name\", \"last_name\", \"race\", \"age\", \"height\", \"origin\", \"biography\", \"skills\", \"status\", \"created_at\") values (default, $1, $2, $3, $4, $5, $6, $7, $8, $9, default) returning \"id\", \"first_name\", \"last_name\", \"race\", \"age\", \"height\", \"origin\", \"biography\", \"skills\", \"status\", \"created_at\"\nparams: ;kl,kjb,Человек,1234,500,ljk,jk;lkk';l';l;ljm.,m,.jm;l,Дрессировка зверей, Выживание,pending"}
+{"timestamp":"00:51:24.177","source":"Server","level":"ERROR","message":"POST /api/applications error: Error: Failed query: insert into \"applications\" (\"id\", \"first_name\", \"last_name\", \"race\", \"age\", \"height\", \"origin\", \"biography\", \"skills\", \"status\", \"created_at\") values (default, $1, $2, $3, $4, $5, $6, $7, $8, $9, default) returning \"id\", \"first_name\", \"last_name\", \"race\", \"age\", \"height\", \"origin\", \"biography\", \"skills\", \"status\", \"created_at\"\nparams: ;kl,kjb,Человек,1234,500,ljk,jk;lkk';l';l;ljm.,m,.jm;l,Дрессировка зверей, Выживание,pending"}
+{"timestamp":"00:58:15.996","source":"Browser","level":"INFO","message":"%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"}

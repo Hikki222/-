@@ -434,6 +434,10 @@
     pointer-events: none;
   }
 
+  .visible {
+    visibility: visible;
+  }
+
   .absolute {
     position: absolute;
   }
@@ -586,6 +590,10 @@
 
   .grid {
     display: grid;
+  }
+
+  .table {
+    display: table;
   }
 
   .h-1 {
@@ -1674,6 +1682,10 @@
     color: var(--color-yellow-400);
   }
 
+  .lowercase {
+    text-transform: lowercase;
+  }
+
   .uppercase {
     text-transform: uppercase;
   }
@@ -1723,6 +1735,10 @@
   .drop-shadow-\[0_2px_12px_rgba\(251\,191\,36\,0\.5\)\] {
     --tw-drop-shadow-size: drop-shadow(0 2px 12px var(--tw-drop-shadow-color, #fbbf2480));
     --tw-drop-shadow: var(--tw-drop-shadow-size);
+    filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
+  }
+
+  .filter {
     filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
   }
 
