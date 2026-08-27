@@ -82,6 +82,18 @@ export default function ApplicationForm() {
   const [submittedId, setSubmittedId] = useState<number | null>(null);
   const [customSkillInput, setCustomSkillInput] = useState("");
 
+  // Порядок полей сверху вниз — нужен, чтобы прокрутить к САМОЙ ПЕРВОЙ ошибке
+  const FIELD_ORDER: (keyof FormErrors)[] = [
+    "firstName",
+    "lastName",
+    "race",
+    "age",
+    "height",
+    "origin",
+    "biography",
+    "skills",
+  ];
+
   const validate = (): boolean => {
     const newErrors: FormErrors = {};
     if (!formData.firstName.trim()) newErrors.firstName = "Введите имя";
@@ -104,6 +116,17 @@ export default function ApplicationForm() {
       newErrors.biography = "Биография должна быть не менее 20 символов";
     if (formData.skills.length === 0) newErrors.skills = "Выберите хотя бы один навык";
     setErrors(newErrors);
+
+    // На мобильных экранах кнопка отправки находится далеко внизу длинной формы.
+    // Без прокрутки к ошибке пользователь просто не видит, почему "ничего не произошло".
+    const firstErrorField = FIELD_ORDER.find((key) => newErrors[key]);
+    if (firstErrorField) {
+      requestAnimationFrame(() => {
+        const el = document.getElementById(`field-${firstErrorField}`);
+        el?.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    }
+
     return Object.keys(newErrors).length === 0;
   };
 
@@ -234,7 +257,7 @@ export default function ApplicationForm() {
     <form onSubmit={handleSubmit} noValidate className="space-y-6">
       {/* Name row */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <FormField label="Имя" required error={errors.firstName}>
+        <FormField label="Имя" required error={errors.firstName} fieldId="firstName">
           <input
             type="text"
             value={formData.firstName}
@@ -247,7 +270,7 @@ export default function ApplicationForm() {
           />
         </FormField>
 
-        <FormField label="Фамилия" required error={errors.lastName}>
+        <FormField label="Фамилия" required error={errors.lastName} fieldId="lastName">
           <input
             type="text"
             value={formData.lastName}
@@ -262,7 +285,7 @@ export default function ApplicationForm() {
       </div>
 
       {/* Race */}
-      <FormField label="Раса" required error={errors.race}>
+      <FormField label="Раса" required error={errors.race} fieldId="race">
         <div className="relative">
           <select
             value={formData.race}
@@ -283,7 +306,7 @@ export default function ApplicationForm() {
 
       {/* Age & Height */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <FormField label="Возраст (лет)" required error={errors.age}>
+        <FormField label="Возраст (лет)" required error={errors.age} fieldId="age">
           <input
             type="number"
             min={1}
@@ -298,7 +321,7 @@ export default function ApplicationForm() {
           />
         </FormField>
 
-        <FormField label="Рост (см)" required error={errors.height}>
+        <FormField label="Рост (см)" required error={errors.height} fieldId="height">
           <input
             type="number"
             min={50}
@@ -315,7 +338,7 @@ export default function ApplicationForm() {
       </div>
 
       {/* Origin */}
-      <FormField label="Происхождение" required error={errors.origin}>
+      <FormField label="Происхождение" required error={errors.origin} fieldId="origin">
         <input
           type="text"
           value={formData.origin}
@@ -329,7 +352,7 @@ export default function ApplicationForm() {
       </FormField>
 
       {/* Biography */}
-      <FormField label="Биография" required error={errors.biography}>
+      <FormField label="Биография" required error={errors.biography} fieldId="biography">
         <textarea
           rows={5}
           value={formData.biography}
@@ -346,7 +369,7 @@ export default function ApplicationForm() {
       </FormField>
 
       {/* Skills */}
-      <FormField label="Навыки" required error={errors.skills}>
+      <FormField label="Навыки" required error={errors.skills} fieldId="skills">
         <div className="flex flex-wrap gap-2 mt-1">
           {SKILLS_OPTIONS.map((skill) => {
             const selected = formData.skills.includes(skill);
@@ -458,14 +481,16 @@ function FormField({
   required,
   error,
   children,
+  fieldId,
 }: {
   label: string;
   required?: boolean;
   error?: string;
   children: React.ReactNode;
+  fieldId?: string;
 }) {
   return (
-    <div className="space-y-1.5">
+    <div id={fieldId ? `field-${fieldId}` : undefined} className="space-y-1.5 scroll-mt-24">
       <label className="block text-sm font-semibold text-amber-300/80 tracking-wide uppercase">
         {label}
         {required && <span className="text-red-400 ml-1">*</span>}
